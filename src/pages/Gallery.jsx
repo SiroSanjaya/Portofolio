@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { FaQuoteLeft, FaQuoteRight } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 import galleryData from '../data/Gallery.json'; 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -31,7 +30,7 @@ const Gallery = () => {
             <div className="col-lg-6 text-center">
               <h2>{galleryItem.title}</h2>
               <p>{galleryItem.subtitle}</p>
-              <a className="cta-btn" href="contact.html">Available for hire</a>
+              <a className="cta-btn" href="/Contact">Available for hire</a>
             </div>
           </div>
         </div>
@@ -50,7 +49,7 @@ const Gallery = () => {
             >
               {galleryItem.images.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <img src={`/gallery/${image}`} alt={`Gallery Image ${index + 1}`} />
+                  <img src={`/gallery/${image}`} alt={`Project visual ${index + 1}`} />
                 </SwiperSlide>
               ))}
             </Swiper>
@@ -81,7 +80,7 @@ const Gallery = () => {
                 <ul>
                   <li><strong>Category</strong> <span>{galleryItem.category}</span></li>
                   <li><strong>Client</strong> <span>{galleryItem.client}</span></li>
-                  <li><strong>Project URL</strong> <a href="#">{galleryItem.projectUrl}</a></li>
+                  <li><strong>Project URL</strong> <span>{galleryItem.projectUrl || "Not provided"}</span></li>
                   <li><a href={galleryItem.projectUrl} className="btn-visit align-self-start">Visit Website</a></li>
                 </ul>
               </div>
