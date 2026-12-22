@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaBars, FaTimes, FaChevronDown, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaBars, FaTimes, FaChevronDown, FaGithub, FaInstagram } from 'react-icons/fa';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const Navbar = () => {
@@ -24,8 +24,24 @@ const Navbar = () => {
           <ul>
             <li><a href="/" className="active">Home</a></li>
             <li><a href="/About">About</a></li>
-            <li className={`dropdown ${activeDropdown === 1 ? 'active' : ''}`} onClick={() => toggleDropdown(1)}>
-              <a href="#"><span>Gallery</span><FaChevronDown /></a>
+            <li className={`dropdown ${activeDropdown === 1 ? 'active' : ''}`}>
+              <button
+                type="button"
+                onClick={() => toggleDropdown(1)}
+                aria-expanded={activeDropdown === 1}
+                aria-haspopup="true"
+                style={{
+                  background: 'transparent',
+                  border: 0,
+                  color: '#000',
+                  cursor: 'pointer',
+                  display: 'block',
+                  font: 'inherit',
+                  padding: '10px 15px',
+                }}
+              >
+                <span>Gallery</span> <FaChevronDown />
+              </button>
               <ul>
                 <li><a href="/gallery/nature">Web Development</a></li>
                 <li><a href="/gallery/people">WordPress</a></li>
@@ -38,7 +54,6 @@ const Navbar = () => {
         <div className="header-social-links">
           <a href="https://github.com/SiroSanjaya" className="github"><FaGithub /></a>
           <a href="https://www.instagram.com/sersanjaya22" className="instagram"><FaInstagram /></a>
-          <a href="#" className="linkedin"><FaLinkedin /></a>
         </div>
         <div className="mobile-nav-toggle" onClick={toggleMobileNav}>
           {isMobileNavVisible ? <FaTimes /> : <FaBars />}
