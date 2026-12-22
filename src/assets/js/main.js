@@ -11,12 +11,12 @@ import Swiper from 'swiper';
 import AOS from 'aos';
 
 // Initialize GLightbox
-const lightbox = GLightbox({
+GLightbox({
     selector: '.glightbox'
 });
 
 // Initialize Swiper
-const swiper = new Swiper('.swiper-container', {
+new Swiper('.swiper-container', {
     loop: true,
     pagination: {
         el: '.swiper-pagination',
@@ -32,8 +32,6 @@ const swiper = new Swiper('.swiper-container', {
 AOS.init();
 
 document.addEventListener('DOMContentLoaded', () => {
-    "use strict";
-
     /**
      * Preloader
      */
@@ -124,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * Initiate glightbox
      */
-    const glightbox = GLightbox({
+    GLightbox({
         selector: '.glightbox'
     });
 
