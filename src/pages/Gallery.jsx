@@ -61,16 +61,6 @@ const Gallery = () => {
               <div className="portfolio-description">
                 <h2>{galleryItem.secondTitle}</h2>
                 <p>{galleryItem.description}</p>
-                <p>
-                  Amet consequatur qui dolore veniam voluptatem voluptatem sit. Non aspernatur atque natus ut cum nam et. Praesentium error dolores rerum minus sequi quia veritatis eum. Eos et doloribus doloremque nesciunt molestiae laboriosam.
-                </p>
-                
-                <p>
-                  Impedit ipsum quae et aliquid doloribus et voluptatem quasi. Perspiciatis occaecati earum et magnam animi. Quibusdam non qui ea vitae suscipit vitae sunt. Repudiandae incidunt cumque minus deserunt assumenda tempore. Delectus voluptas necessitatibus est.
-                </p>
-                <p>
-                  Sunt voluptatum sapiente facilis quo odio aut ipsum repellat debitis. Molestiae et autem libero. Explicabo et quod necessitatibus similique quis dolor eum. Numquam eaque praesentium rem et qui nesciunt.
-                </p>
               </div>
             </div>
 
@@ -79,9 +69,16 @@ const Gallery = () => {
                 <h3>Project information</h3>
                 <ul>
                   <li><strong>Category</strong> <span>{galleryItem.category}</span></li>
-                  <li><strong>Client</strong> <span>{galleryItem.client}</span></li>
+                  <li><strong>Client</strong> <span>{galleryItem.client || "Not specified"}</span></li>
+                  <li><strong>Project date</strong> <span>{galleryItem.projectDate || "Not specified"}</span></li>
                   <li><strong>Project URL</strong> <span>{galleryItem.projectUrl || "Not provided"}</span></li>
-                  <li><a href={galleryItem.projectUrl} className="btn-visit align-self-start">Visit Website</a></li>
+                  {galleryItem.projectUrl ? (
+                    <li>
+                      <a href={galleryItem.projectUrl} target="_blank" rel="noreferrer" className="btn-visit align-self-start">
+                        Visit Website
+                      </a>
+                    </li>
+                  ) : null}
                 </ul>
               </div>
             </div>
